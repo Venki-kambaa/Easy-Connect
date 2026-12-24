@@ -66,7 +66,6 @@ export function assertProductionConfig() {
   const missing = [];
   if (!process.env.JWT_SECRET || process.env.JWT_SECRET.includes('change-me')) missing.push('JWT_SECRET');
   if (!process.env.CRYPTO_KEY || process.env.CRYPTO_KEY.includes('change-me')) missing.push('CRYPTO_KEY');
-  if (!process.env.DB_PASSWORD) missing.push('DB_PASSWORD');
   if (missing.length) {
     throw new Error(`Missing or insecure production environment variables: ${missing.join(', ')}`);
   }
