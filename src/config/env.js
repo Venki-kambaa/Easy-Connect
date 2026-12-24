@@ -15,7 +15,9 @@ function intEnv(name, fallback) {
   return Number.isFinite(parsed) ? parsed : fallback;
 }
 
-const nodeEnv = env('NODE_ENV', 'development');
+const nodeEnv = process.env.RENDER === 'true' && process.env.NODE_ENV !== 'test'
+  ? 'production'
+  : env('NODE_ENV', 'development');
 const backendUrl = env('BACKEND_URL', `http://localhost:${env('PORT', '4000')}`).replace(/\/$/, '');
 const accountsDomain = env('ZOHO_ACCOUNTS_DOMAIN', 'https://accounts.zoho.com').replace(/\/$/, '');
 

@@ -17,8 +17,11 @@ async function main() {
 
   startRetentionScheduler();
 
-  const server = app.listen(config.port, process.env.BIND_HOST || (config.isProduction ? undefined : '127.0.0.1'), () => {
-    console.log(`EasyConnect API listening on http://localhost:${config.port}`);
+  const host = process.env.RENDER === 'true'
+    ? '0.0.0.0'
+    : process.env.BIND_HOST || (config.isProduction ? '0.0.0.0' : '127.0.0.1');
+  const server = app.listen(config.port, host, () => {
+    console.log(`EasyConnect API listening on http://${host}:${server.address().port}`);
   });
 
   for (const signal of ['SIGINT', 'SIGTERM']) {
